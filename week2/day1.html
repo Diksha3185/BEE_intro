@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="title"></h1>
+</body>
+</html>
+<script>
+    console.log("Start")
+    let h1=document.getElementById("title")
+    h1.innerText="Maa main raaste mein hu"
+    setTimeout(function(){
+        h1.innerText="Maa main aagya"
+    },4000)
+    console.log("End")
+</script>

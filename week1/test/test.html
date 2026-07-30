@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="colorname">Color Name</label>
+    <input type="text" id="colorname">
+    <br>
+    <label for="textcontent">Text Content</label>
+    <input type="text" id="textcontent">
+    <br>
+    <button id="changebg">Change Background</button>
+    <br>
+    <button id="updatetext">Update Text</button>
+    <br>
+    <div style="border: 2px solid black; height: 200px;width: 200px;" id="divbg">
+
+    </div>
+</body>
+</html>
+<script>
+    var bgbtn=document.getElementById("changebg")
+    bgbtn.addEventListener("click",function(event){
+        event.preventDefault()
+        var color=document.getElementById("colorname")
+        var div=document.getElementById("divbg")
+        div.style.backgroundColor=color.value
+    })
+    var submitbtn=document.getElementById("updatetext")
+    submitbtn.addEventListener("click",function(event){
+        event.preventDefault()
+        var text=document.getElementById("textcontent")
+        var valtext=text.value
+        var textdiv=document.getElementById("divbg")
+        textdiv.innerText+=valtext
+    })
+</script>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Checker</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+        }
+
+        .container{
+            background:white;
+            width:350px;
+            padding:35px;
+            border-radius:18px;
+            text-align:center;
+            box-shadow:0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        label{
+            display:block;
+            text-align:left;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#555;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:2px solid #ddd;
+            border-radius:10px;
+            font-size:16px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        input:focus{
+            border-color:#667eea;
+            box-shadow:0 0 10px rgba(102,126,234,.3);
+        }
+
+        button{
+            width:100%;
+            margin-top:20px;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#667eea;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#5563d9;
+            transform:translateY(-2px);
+            box-shadow:0 8px 18px rgba(0,0,0,.2);
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:18px;
+            font-weight:bold;
+            min-height:25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🗳️ Age Eligibility Checker</h2>
+
+    <label for="ageinput">Enter Your Age</label>
+
+    <input
+        type="text"
+        id="ageinput"
+        placeholder="Enter age..."
+    >
+
+    <button onclick="checkage()">Check Eligibility</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+function checkage(){
+
+    const ageinp=document.getElementById("ageinput").value.trim();
+    const result=document.getElementById("result");
+
+    if(ageinp){
+
+        const age=parseInt(ageinp);
+
+        if(!isNaN(age)){
+
+            if(age>=18){
+
+                result.style.color="green";
+                result.textContent="✅ You are eligible to vote.";
+
+            }
+            else{
+
+                result.style.color="red";
+                result.textContent="❌ You are not eligible to vote.";
+
+            }
+
+        }
+        else{
+
+            result.style.color="orange";
+            result.textContent="⚠️ Please enter a valid age.";
+
+        }
+
+    }
+    else{
+
+        result.style.color="orange";
+        result.textContent="⚠️ Age cannot be empty.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

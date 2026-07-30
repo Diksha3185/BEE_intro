@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Civilization Calculator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Cinzel', serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            /* Ancient Egypt Desert Background */
+            background:
+            linear-gradient(rgba(45,30,15,.55), rgba(45,30,15,.55)),
+            url("https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1600&q=80");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        #container{
+            width:420px;
+            padding:30px;
+
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:18px;
+
+            background:rgba(111,78,55,0.88);
+
+            border:5px double #d7b26d;
+            border-radius:20px;
+
+            backdrop-filter:blur(6px);
+
+            box-shadow:
+            0 0 30px rgba(0,0,0,.65),
+            inset 0 0 20px rgba(255,255,255,.08);
+        }
+
+        h1{
+            color:#ffe8b5;
+            text-align:center;
+            font-size:28px;
+            text-shadow:2px 2px 5px black;
+        }
+
+        p{
+            color:#f5deb3;
+            font-size:14px;
+            text-align:center;
+            margin-top:-8px;
+        }
+
+        input{
+            width:300px;
+            padding:12px;
+
+            background:#f6e4c5;
+            border:2px solid #6b4423;
+            border-radius:8px;
+
+            font-size:17px;
+            text-align:center;
+
+            transition:.3s;
+            outline:none;
+        }
+
+        input:focus{
+            border-color:#ffd76c;
+            box-shadow:0 0 12px #ffd76c;
+        }
+
+        .buttons{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:12px;
+            width:100%;
+        }
+
+        button{
+            padding:12px;
+
+            background:#8b5a2b;
+            color:white;
+
+            border:none;
+            border-radius:8px;
+
+            font-size:16px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#b07a43;
+            transform:translateY(-3px);
+            box-shadow:0 8px 15px rgba(0,0,0,.35);
+        }
+
+        #clear{
+            width:100%;
+            background:#5d3b1e;
+        }
+
+        #clear:hover{
+            background:#7a4b27;
+        }
+
+        .result{
+            width:100%;
+            padding:15px;
+
+            background:rgba(255,248,220,.15);
+
+            border:2px solid #d7b26d;
+            border-radius:10px;
+
+            text-align:center;
+
+            color:#fff3d4;
+            font-size:22px;
+        }
+
+        #output{
+            color:#fff;
+            font-weight:bold;
+        }
+
+        footer{
+            color:#e7c88a;
+            font-size:12px;
+            margin-top:8px;
+            letter-spacing:1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <h1>🏺 Ancient Calculator 🏺</h1>
+        <p>Inspired by Mohenjo-Daro & Egypt</p>
+
+        <input type="number" id="num1" placeholder="Enter First Number">
+
+        <input type="number" id="num2" placeholder="Enter Second Number">
+
+        <div class="buttons">
+            <button onclick="add()">➕ Add</button>
+            <button onclick="sub()">➖ Subtract</button>
+            <button onclick="mul()">✖ Multiply</button>
+            <button onclick="div()">➗ Divide</button>
+        </div>
+
+        <button id="clear" onclick="clr()">🧹 Clear</button>
+
+        <div class="result">
+            Result : <span id="output">0</span>
+        </div>
+
+        <footer>𓂀 Sands of Time • Ancient Mathematics 𓂀</footer>
+
+    </div>
+
+    <script>
+        var num1 = document.getElementById("num1");
+        var num2 = document.getElementById("num2");
+        var output = document.getElementById("output");
+
+        function add() {
+            var n1 = Number(num1.value);
+            var n2 = Number(num2.value);
+            output.innerText = n1 + n2;
+        }
+
+        function sub() {
+            var n1 = Number(num1.value);
+            var n2 = Number(num2.value);
+            output.innerText = n1 - n2;
+        }
+
+        function mul() {
+            var n1 = Number(num1.value);
+            var n2 = Number(num2.value);
+            output.innerText = n1 * n2;
+        }
+
+        function div() {
+            var n1 = Number(num1.value);
+            var n2 = Number(num2.value);
+
+            if (n2 === 0) {
+                output.innerText = "Cannot divide by 0";
+                return;
+            }
+
+            output.innerText = n1 / n2;
+        }
+
+        function clr() {
+            num1.value = "";
+            num2.value = "";
+            output.innerText = "0";
+        }
+    </script>
+
+</body>
+</html>

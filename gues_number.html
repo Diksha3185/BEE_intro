@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+</head>
+<style>
+    #container {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #card {
+        width: 300px;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        padding: 20px;
+        text-align: center;
+        background-color: lightcyan;
+    }
+
+    input {
+        width: 90%;
+        padding: 8px;
+        margin: 10px 0;
+    }
+
+    button {
+        width: 95%;
+        padding: 8px;
+        margin: 5px;
+        background-color: lightyellow;
+    }
+</style>
+
+<body>
+    <div id="container">
+        <div id="card">
+            <h2>🎮 Guess the Number</h2>
+
+            <p>Guess a number between <b>1 and 10</b></p>
+
+            <input type="number" id="guess" placeholder="Enter a number">
+
+            <button onclick="handleCheck()">Check</button>
+            <button onclick="newGame()">New Game</button>
+
+            <h3 id="result"></h3>
+
+        </div>
+
+
+    </div>
+</body>
+
+</html>
+<script>
+    let randomNumber = Math.floor(Math.random() * 10) + 1;
+    let attempts = 0;
+
+    function handleCheck() {
+        attempts++;
+        let guess = Number(document.getElementById("guess").value)
+        let result = document.getElementById("result")
+
+        if (guess == randomNumber) {
+            result.innerText = `Correct! You guesses it in ${attempts} attempts.`;
+
+        } else if (guess < randomNumber) {
+            result.innerText = "Too Low"
+        } else {
+            result.innerText = "Too High"
+        }
+
+        document.getElementById("guess").value = "";
+    }
+
+
+    function newGame() {
+        randomNumber = Math.floor(Math.random() * 10) + 1;
+        attempts = 0;
+
+        document.getElementById("guess").value = "";
+        document.getElementById("result").innerText = "";
+    }
+
+
+</script>

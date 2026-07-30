@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <label for="marks">Enter your marks here: </label>
+        <input type="number" id="marks">
+        <br>
+        <button onclick="submit()">Submit</button>
+        <br>
+        <p id="result"></p>
+    </div>
+</body>
+</html>
+<script>
+    function submit(){
+        let marks=document.getElementById("marks").value
+        let result=document.getElementById("result")
+        if(marks){
+            if(marks>90){
+                result.textContent="A+"
+                result.style.color="green"
+            }
+            else if(marks>75){
+                result.textContent="A"
+                result.style.color="orange"
+            }
+            else if(marks>60){
+                result.textContent="B"
+                result.style.color="purple"
+            }
+            else if(marks>40){
+                result.textContent="C"
+                result.style.color="pink"
+            }
+            else{
+                result.textContent="Fail, koi baat nahi beta, belt to khani padegi"
+                result.style.color="red"
+            }
+
+        }
+        else{
+            result.textContent="Don't panic enter you marks atleast"
+        }
+    }
+</script>

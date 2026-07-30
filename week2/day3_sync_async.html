@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="food.css">
+</head>
+<body>
+    <div id="container">
+        <h1>Recipe Finder</h1>
+        <div>
+            <input type="text" id="find">
+            <button id="search" onclick="handlesearch()">Search</button>
+        </div>
+
+        <div id="cardcontainer">
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    let container=document.getElementById("cardcontainer")
+    //async function
+    let fetchdata=async(value="")=>{
+        let response=await fetch(`https://dummyjson.com/recipes/search?q=${value}`)
+        let data=await response.json()
+        let array=data.recipes
+        container.innerHTML=""
+        array.forEach(el => {
+            container.innerHTML+=`
+            <div class="card">
+                <img src="${el.image}" alt="">
+                <h3>${el.name}</h3>
+                <h5>Time: ${el.cookTimeMinutes}</h5>
+            </div>
+            `
+        });
+    }
+    fetchdata()
+    function handlesearch(){
+        let inp=document.getElementById("find").value
+        console.log(inp)
+        fetchdata(inp)
+        document.getElementById("find").value=""
+    }
+
+
+</script>

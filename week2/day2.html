@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+        #cont1 {
+            height: 500px;
+            width: 20%;
+            padding: 10px;
+            gap: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        #cont1 div{
+            height: 100%;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+
+        #cont1 div img {
+            height: 60%;
+            width: 100%;
+        }
+</style>
+<body>
+    <h1>Cart: <span id="cart">0</span></h1>
+    <div id="cont1">
+    </div>
+</body>
+</html>
+<script>
+    let container=document.getElementById("cont1")
+    let response=fetch('https://dummyjson.com/products').then(function(res){
+        return res.json()
+    }).then(function(data){
+        for(let el of data.products){
+            container.innerHTML+=
+            `
+            <div id="product-${el.id}">
+                <img src="${el.images[0]}" alt="">
+                <h3>${el.title}</h3>
+                <h5>$${el.price}</h5>
+                <h5>${el.brand}</h5>
+                <button onClick="handlecart()">Add to cart</button>
+                <button onClick="handledelete(${el.id})">Delete Product</button>
+            </div>
+            `
+        }
+    })
+    let arr=[
+        {"id":1,"title":"tshirt"},
+        {"id":2,"title":"jeans"}
+    ]
+    function handledelete(index){
+        console.log("triggered",index)
+        let div=document.getElementById(`product-${index}`)
+        div.remove()
+    }
+    var count=0
+    function handlecart(){
+        count+=1
+        let cart=document.getElementById("cart")
+        cart.innerText=count
+    }
+</script>
